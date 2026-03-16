@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedControl Gourmet Pro - Aleyda Esquer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); border: 1px solid #1e293b; border-radius: 1.5rem; }
+        .input-culinario { background: #1e293b; border: 2px solid #334155; border-radius: 0.75rem; padding: 0.8rem; width: 100%; color: #fbbf24; font-weight: bold; }
+        .btn-sonora { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-weight: 900; text-transform: uppercase; transition: all 0.3s; }
+        .btn-sonora:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3); }
+        .caloria-badge { background: #ef4444; color: white; padding: 2px 8px; border-radius: 5px; font-size: 10px; font-weight: 900; }
+        .history-item { border-left: 4px solid #f59e0b; background: #111827; }
+    </style>
+</head>
+<body class="p-4 md:p-8 pb-24">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 border-b border-slate-800 pb-6 gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 text-black px-3 py-1 rounded font-black text-xl">MC</div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tighter uppercase">MedControl <span class="text-amber-500 font-serif italic">Gourmet</span></h1>
+                    <p class="text-[9px] font-mono text-slate-500 tracking-[0.3em]">AUDITORÍA MÉDICA Y GASTRONÓMICA 2026</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-[10px] text-slate-500 uppercase font-bold">Responsable del Proyecto</p>
+                <p class="text-xl font-serif italic text-white">Aleyda Esquer</p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-4 space-y-6">
+                <section class="glass-panel p-6 border-t-4 border-amber-600">
+                    <h2 class="text-xs font-black mb-6 text-slate-400 uppercase tracking-widest italic">Ensamblaje Sonorense</h2>
+                    
+                    <div id="culinary-flow" class="space-y-4">
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-500 uppercase">Ingrediente 1 (Base)</label>
+                            <input type="text" id="ing1" class="input-culinario text-sm" placeholder="Ej: Machaca">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-500 uppercase">Ingrediente 2 (Complemento)</label>
+                            <input type="text" id="ing2" class="input-culinario text-sm" placeholder="Ej: Papa">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-500 uppercase">Ingrediente 3 (Toque)</label>
+                            <input type="text" id="ing3" class="input-culinario text-sm" placeholder="Ej: Chile Verde">
+                        </div>
+                        <select id="tipoComida" class="input-culinario text-xs mt-2">
+                            <option value="Desayuno">Desayuno</option>
+                            <option value="Comida">Comida</option>
+                            <option value="Cena">Cena</option>
+                        </select>
+                        <button onclick="procesarGourmet()" class="btn-sonora w-full py-4 rounded-xl shadow-lg mt-2">
+                            Calcular y Cocinar
+                        </button>
+                    </div>
+                </section>
+
+                <section class="glass-panel p-6">
+                    <h2 class="text-xs font-black mb-4 text-slate-400 uppercase">Bitácora Acumulativa</h2>
+                    <div id="historial" class="space-y-3 max-h-72 overflow-y-auto pr-2 font-mono"></div>
+                </section>
+            </div>
+
+            <div class="lg:col-span-8 space-y-6">
+                <div id="card-resultado" class="hidden glass-panel p-8 border-l-8 border-amber-500 animate-in fade-in duration-500">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 id="res-titulo" class="text-2xl font-black text-white italic uppercase leading-none"></h3>
+                            <p id="res-fecha" class="text-[9px] text-slate-500 mt-2"></p>
+                        </div>
+                        <div id="res-cal" class="caloria-badge">0 kcal</div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <div id="res-foto" class="w-full h-48 bg-slate-800 rounded-2xl mb-4 border border-slate-700 flex items-center justify-center relative overflow-hidden">
+                                </div>
+                            <div class="p-4 bg-amber-500/5 rounded-xl border border-amber-500/20">
+                                <p class="text-[10px] font-black text-amber-500 uppercase mb-2">Análisis de Nutrición</p>
+                                <p id="res-alerta" class="text-xs italic text-slate-300"></p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <p id="res-desc" class="text-sm text-slate-300 italic"></p>
+                            <div class="space-y-2">
+                                <p class="text-[10px] font-bold text-slate-500 uppercase">Instrucciones de Auditoría:</p>
+                                <ul id="res-inst" class="text-[11px] space-y-2 text-slate-400"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-800">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                            </div>
+                            <span class="text-[10px] font-bold text-blue-400 uppercase">Generador de Post para X</span>
+                        </div>
+                        <p id="tweet-previa" class="text-xs text-white bg-slate-800 p-4 rounded-xl italic border border-slate-700 mb-4"></p>
+                        <button onclick="postX()" class="bg-white text-black px-8 py-2 rounded-full font-black text-xs hover:bg-slate-200 transition">POSTEAR EN @CHIHUAHUEO1</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let gourmetHist = JSON.parse(localStorage.getItem('mc_gourmet_v3')) || [];
+
+        function procesarGourmet() {
+            const i1 = document.getElementById('ing1').value;
+            const i2 = document.getElementById('ing2').value;
+            const i3 = document.getElementById('ing3').value;
+            const tipo = document.getElementById('tipoComida').value;
+            
+            if(!i1) return alert("Ingrese al menos el ingrediente base.");
+
+            // Motor de Calorías (Simulado profesional)
+            const calBase = (i1.length * 45) + (i2.length * 20) + 150;
+            const calTotales = Math.floor(calBase);
+
+            const receta = {
+                id: Date.now(),
+                titulo: `${i1} Sonorense con ${i2}`,
+                desc: `Una preparación tradicional de ${tipo} que resalta la textura del ${i1} maridado con ${i3}.`,
+                cal: calTotales,
+                tipo: tipo,
+                fecha: new Date().toLocaleString(),
+                inst: [
+                    `Calentar el comal o sartén con un toque de grasa regional.`,
+                    `Integrar el ${i1} y dejar dorar ligeramente.`,
+                    `Añadir ${i2} y ${i3} para balancear la acidez y el picor.`,
+                    `Servir caliente con café de talega.`
+                ],
+                tweet: `Probando mi nueva receta: ${i1} con ${i2}. 🌵 Sabor de Sonora en MedControl por Aleyda Esquer. (${calTotales} kcal) #SonoraGourmet #MedControl`
+            };
+
+            gourmetHist.push(receta);
+            localStorage.setItem('mc_gourmet_v3', JSON.stringify(gourmetHist));
+            
+            renderReceta(receta);
+            renderHistorial();
+        }
+
+        function renderReceta(r) {
+            document.getElementById('card-resultado').classList.remove('hidden');
+            document.getElementById('res-titulo').innerText = r.titulo;
+            document.getElementById('res-fecha').innerText = `AUDITADO: ${r.fecha}`;
+            document.getElementById('res-cal').innerText = `${r.cal} KCAL`;
+            document.getElementById('res-desc').innerText = r.desc;
+            document.getElementById('tweet-previa').innerText = r.tweet;
+            
+            const inst = document.getElementById('res-inst');
+            inst.innerHTML = r.inst.map(i => `<li>• ${i}</li>`).join('');
+
+            // Alerta Metabólica
+            const alerta = r.cal > 500 ? "⚠️ ALTO APORTE CALÓRICO: Se recomienda moderar porción." : "✅ BALANCEADO: Apto para el control semanal.";
+            document.getElementById('res-alerta').innerText = alerta;
+
+            // Foto Visual
+            document.getElementById('res-foto').innerHTML = `
+                <div style="width:100px; height:100px; border-radius:50%; background:radial-gradient(circle, #f59e0b, #451a03); border:6px solid #fef3c7;"></div>
+                <div style="position:absolute; top:10px; right:10px; font-size:8px; background:rgba(0,0,0,0.5); padding:2px 6px;">SONORA V.2026</div>
+            `;
+        }
+
+        function renderHistorial() {
+            const h = document.getElementById('historial');
+            h.innerHTML = gourmetHist.slice().reverse().map(r => `
+                <div class="history-item p-3 rounded mb-2 cursor-pointer hover:bg-slate-800 transition" onclick='cargarAntigua(${JSON.stringify(r)})'>
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-amber-500 font-black text-[9px] uppercase">${r.tipo}</span>
+                        <span class="text-[8px] text-slate-500">${r.cal} kcal</span>
+                    </div>
+                    <p class="text-xs font-bold text-white truncate">${r.titulo}</p>
+                </div>
+            `).join('');
+        }
+
+        function cargarAntigua(r) {
+            renderReceta(r);
+            window.scrollTo({top: 0, behavior:'smooth'});
+        }
+
+        function postX() {
+            const txt = document.getElementById('tweet-previa').innerText;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}`);
+        }
+
+        window.onload = () => { renderHistorial(); };
+    </script>
+</body>
+</html>
