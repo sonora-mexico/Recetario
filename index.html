@@ -8,11 +8,10 @@
     <style>
         body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; }
         .glass-panel { background: rgba(15, 23, 42, 0.9); border: 1px solid #1e293b; border-radius: 1.5rem; }
-        .input-pro { background: #1e293b; border: 2px solid #334155; border-radius: 0.75rem; padding: 0.8rem; width: 100%; color: #fbbf24; font-weight: bold; font-size: 0.9rem; }
-        .input-pro:focus { border-color: #f59e0b; outline: none; }
-        .btn-x { background: #000; color: white; border: 1px solid #334155; font-weight: 800; transition: all 0.3s; }
-        .btn-x:hover { background: #111; transform: scale(1.02); }
+        .input-pro { background: #1e293b; border: 2px solid #334155; border-radius: 0.75rem; padding: 0.8rem; width: 100%; color: #fbbf24; font-weight: bold; }
+        .btn-sonora { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-weight: 900; text-transform: uppercase; }
         .history-item { border-left: 4px solid #f59e0b; background: #111827; }
+        img { max-width: 100%; height: auto; display: block; }
     </style>
 </head>
 <body class="p-4 md:p-8 pb-24">
@@ -22,45 +21,35 @@
             <div class="flex items-center gap-3">
                 <div class="bg-white text-black px-3 py-1 rounded font-black text-xl">X</div>
                 <div>
-                    <h1 class="text-2xl font-black tracking-tighter uppercase">MedControl <span class="text-amber-500 italic">Gourmet</span></h1>
-                    <p class="text-[9px] font-mono text-slate-500 tracking-[0.3em]">TECNOLOGÍA POR @CHIHUAHUEO1</p>
+                    <h1 class="text-2xl font-black tracking-tighter uppercase leading-none">MedControl <span class="text-amber-500 italic">Gourmet</span></h1>
+                    <p class="text-[9px] font-mono text-slate-500 tracking-[0.3em] mt-1">SISTEMA POR @CHIHUAHUEO1</p>
                 </div>
             </div>
-            <div class="text-center md:text-right">
-                <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Creador Digital</p>
+            <div class="text-right">
+                <p class="text-[10px] text-slate-500 font-bold uppercase">Creador Titular</p>
                 <p class="text-xl font-black text-white">@chihuahueo1</p>
             </div>
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
             <div class="lg:col-span-4 space-y-6">
-                <section class="glass-panel p-6 border-t-4 border-white">
-                    <h2 class="text-xs font-black mb-6 text-slate-400 uppercase tracking-widest italic">Configurador de Receta</h2>
-                    
+                <section class="glass-panel p-6 border-t-4 border-amber-600">
+                    <h2 class="text-xs font-black mb-6 text-slate-400 uppercase italic">Registro de Receta</h2>
                     <div class="space-y-4">
-                        <input type="text" id="ing1" class="input-pro" placeholder="Ingrediente 1 (Base)">
-                        <input type="text" id="ing2" class="input-pro" placeholder="Ingrediente 2">
-                        <input type="text" id="ing3" class="input-pro" placeholder="Ingrediente 3">
+                        <input type="text" id="ing1" class="input-pro text-sm" placeholder="Ingrediente Base">
+                        <input type="text" id="ing2" class="input-pro text-sm" placeholder="Segundo Ingrediente">
+                        <input type="text" id="imgUrl" class="input-pro border-blue-600 text-xs" placeholder="PEGA AQUÍ EL LINK DE LA FOTO">
                         
-                        <div class="pt-2">
-                            <label class="text-[10px] font-bold text-slate-500 uppercase mb-2 block">Link de Imagen (URL de Internet)</label>
-                            <input type="text" id="imgUrl" class="input-pro border-blue-900" placeholder="https://ejemplo.com/foto.jpg">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="buscarFoto()" class="bg-blue-900/40 text-blue-400 py-2 rounded-lg text-[9px] font-bold border border-blue-500/30">🔍 BUSCAR FOTO</button>
+                            <button onclick="procesar()" class="btn-sonora py-2 rounded-lg text-[10px] shadow-lg">GUARDAR</button>
                         </div>
-
-                        <button onclick="buscarEnRed()" class="w-full bg-blue-900/30 text-blue-400 py-2 rounded-lg text-[10px] font-bold uppercase border border-blue-500/30 hover:bg-blue-900/50 transition">
-                            🔍 Buscar inspiración en Internet
-                        </button>
-
-                        <button onclick="procesar()" class="w-full bg-amber-500 text-black py-4 rounded-xl font-black uppercase tracking-widest shadow-lg mt-2 hover:bg-amber-400 transition">
-                            Generar y Guardar
-                        </button>
                     </div>
                 </section>
 
                 <section class="glass-panel p-6">
-                    <h2 class="text-xs font-black mb-4 text-slate-400 uppercase">Historial @chihuahueo1</h2>
-                    <div id="historial" class="space-y-3 max-h-80 overflow-y-auto pr-2 font-mono"></div>
+                    <h2 class="text-xs font-black mb-4 text-slate-400 uppercase">Historial Acumulativo</h2>
+                    <div id="historial" class="space-y-3 max-h-80 overflow-y-auto pr-2"></div>
                 </section>
             </div>
 
@@ -73,32 +62,26 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div>
-                            <div id="res-foto-container" class="w-full h-56 bg-slate-800 rounded-2xl mb-4 border border-slate-700 overflow-hidden shadow-2xl">
-                                <img id="res-img" src="" class="w-full h-full object-cover hidden" alt="Foto Receta">
-                                <div id="res-placeholder" class="w-full h-full flex items-center justify-center text-slate-600 font-black uppercase text-xs p-10 text-center">
-                                    Sin foto cargada
-                                </div>
+                            <div id="res-foto-box" class="w-full h-64 bg-slate-800 rounded-2xl mb-4 border border-slate-700 overflow-hidden shadow-2xl flex items-center justify-center">
+                                <img id="res-img" src="" class="hidden w-full h-full object-cover" onerror="errorImagen()">
+                                <div id="res-placeholder" class="text-slate-500 text-[10px] font-bold uppercase text-center p-6">No hay imagen o el link no es válido</div>
                             </div>
-                            <p id="res-fecha" class="text-[9px] text-slate-500 font-mono"></p>
                         </div>
 
                         <div class="space-y-4">
                             <p id="res-desc" class="text-sm text-slate-300 italic"></p>
                             <div class="p-4 bg-white/5 rounded-xl border border-white/10">
-                                <p class="text-[10px] font-black text-amber-500 uppercase mb-2">Procedimiento:</p>
+                                <p class="text-[10px] font-black text-amber-500 uppercase mb-2">Instrucciones:</p>
                                 <ul id="res-inst" class="text-[11px] space-y-2 text-slate-400"></ul>
                             </div>
                         </div>
                     </div>
 
                     <div class="mt-10 pt-6 border-t border-slate-800">
-                        <p class="text-[10px] font-black text-blue-400 uppercase mb-4 tracking-widest">Publicar en mi perfil @chihuahueo1</p>
-                        <div class="bg-black p-4 rounded-xl border border-slate-700 mb-4">
-                            <p id="tweet-txt" class="text-sm text-white italic"></p>
-                        </div>
-                        <button onclick="enviarX()" class="btn-x w-full py-3 rounded-full text-xs uppercase tracking-widest flex items-center justify-center gap-3">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            Postear Resultado
+                        <p class="text-[10px] font-black text-blue-400 uppercase mb-4 tracking-widest italic">Previsualización en X (Twitter)</p>
+                        <p id="tweet-txt" class="text-sm text-white italic bg-black p-4 rounded-xl border border-slate-800 mb-4"></p>
+                        <button onclick="enviarX()" class="w-full bg-white text-black py-4 rounded-full font-black text-xs uppercase tracking-widest hover:bg-slate-200 transition">
+                            Publicar Receta y Foto en X
                         </button>
                     </div>
                 </div>
@@ -107,42 +90,37 @@
     </div>
 
     <script>
-        let db = JSON.parse(localStorage.getItem('mc_chihuahueo')) || [];
+        let db = JSON.parse(localStorage.getItem('mc_chihuahueo_v4')) || [];
 
-        function buscarEnRed() {
-            const i1 = document.getElementById('ing1').value || "Sonora";
-            const i2 = document.getElementById('ing2').value;
-            window.open(`https://www.google.com/search?q=receta+sonorense+de+${i1}+con+${i2}&tbm=isch`, '_blank');
+        function buscarFoto() {
+            const q = document.getElementById('ing1').value || "Cocina Sonorense";
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}+receta+sonora&tbm=isch`, '_blank');
+            alert("1. Busca la foto\n2. Clic derecho: 'Copiar dirección de imagen'\n3. Pégala en el cuadro azul.");
+        }
+
+        function errorImagen() {
+            document.getElementById('res-img').classList.add('hidden');
+            document.getElementById('res-placeholder').classList.remove('hidden');
+            document.getElementById('res-placeholder').innerText = "Error: El sitio web de la foto bloquea la vista previa. Intenta con otra imagen.";
         }
 
         function procesar() {
             const i1 = document.getElementById('ing1').value;
             const i2 = document.getElementById('ing2').value;
-            const i3 = document.getElementById('ing3').value;
             const url = document.getElementById('imgUrl').value;
             
             if(!i1) return alert("Ingrediente base necesario.");
 
-            const calorias = (i1.length * 50) + (i2.length * 30) + 200;
-
             const receta = {
                 id: Date.now(),
-                titulo: `${i1} al estilo @chihuahueo1`,
-                desc: `Una creación sonora combinando ${i1}, ${i2} y el toque final de ${i3}.`,
-                cal: calorias,
+                titulo: `${i1} con ${i2}`,
                 img: url,
-                fecha: new Date().toLocaleString(),
-                inst: [
-                    `Preparar la base de ${i1} a fuego lento.`,
-                    `Añadir ${i2} para dar cuerpo y consistencia.`,
-                    `Finalizar con ${i3} y servir con tortillas de harina.`,
-                    `Auditado por el sistema MedControl.`
-                ]
+                cal: (i1.length * 40) + 200,
+                fecha: new Date().toLocaleString()
             };
 
             db.push(receta);
-            localStorage.setItem('mc_chihuahueo', JSON.stringify(db));
-            
+            localStorage.setItem('mc_chihuahueo_v4', JSON.stringify(db));
             renderReceta(receta);
             renderHistorial();
         }
@@ -150,24 +128,25 @@
         function renderReceta(r) {
             document.getElementById('card-res').classList.remove('hidden');
             document.getElementById('res-titulo').innerText = r.titulo;
-            document.getElementById('res-fecha').innerText = `REGISTRO: ${r.fecha}`;
             document.getElementById('res-cal').innerText = `${r.cal} KCAL`;
-            document.getElementById('res-desc').innerText = r.desc;
             
-            // Manejo de Imagen
-            const imgEl = document.getElementById('res-img');
-            const placeholder = document.getElementById('res-placeholder');
-            if(r.img) {
-                imgEl.src = r.img;
-                imgEl.classList.remove('hidden');
-                placeholder.classList.add('hidden');
+            const img = document.getElementById('res-img');
+            const ph = document.getElementById('res-placeholder');
+            
+            if(r.img && r.img.startsWith('http')) {
+                img.src = r.img;
+                img.classList.remove('hidden');
+                ph.classList.add('hidden');
             } else {
-                imgEl.classList.add('hidden');
-                placeholder.classList.remove('hidden');
+                img.classList.add('hidden');
+                ph.classList.remove('hidden');
             }
 
-            document.getElementById('res-inst').innerHTML = r.inst.map(i => `<li>• ${i}</li>`).join('');
-            document.getElementById('tweet-txt').innerText = `Acabo de preparar ${r.titulo}. 🌵 Un sabor auténtico de mi tierra. Calibrado con MedControl Gourmet. #Sonora #Gastronomía @chihuahueo1`;
+            document.getElementById('res-desc').innerText = `Especialidad sonorense auditada por MedControl.`;
+            document.getElementById('res-inst').innerHTML = `<li>• Cocción lenta de ${r.titulo}.</li><li>• Sazón regional @chihuahueo1.</li>`;
+            
+            // TWEET: Incluimos el link de la foto al final para que X la despliegue
+            document.getElementById('tweet-txt').innerText = `¡Mira mi nueva receta! ${r.titulo}. 🌵 Un sabor auténtico de mi tierra. Calibrado con MedControl Gourmet. @chihuahueo1 ${r.img}`;
         }
 
         function renderHistorial() {
@@ -176,7 +155,6 @@
                 <div class="history-item p-3 rounded mb-2 cursor-pointer hover:bg-slate-800 transition" onclick='renderReceta(${JSON.stringify(r)})'>
                     <p class="text-[8px] text-amber-500 font-bold uppercase">${r.fecha}</p>
                     <p class="text-xs font-black text-white">${r.titulo}</p>
-                    <p class="text-[9px] text-slate-500 italic">${r.cal} calorías registradas</p>
                 </div>
             `).join('');
         }
